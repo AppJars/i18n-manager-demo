@@ -331,6 +331,8 @@ public final class DemoTours {
     return List.of(
         centered("translations.intro"),
         anchored("translations.grid", testId(TestIds.TRANSLATIONS_GRID), "top"),
+        // Centered: the guidance shows only while a value is being edited.
+        centered("translations.format"),
         anchored("translations.filters", testId(TestIds.TRANSLATIONS_FILTERS), "bottom"),
         deployingMenu("translations.more", testId(TestIds.KEYS_OPTIONS_BUTTON)));
   }
