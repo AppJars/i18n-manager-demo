@@ -27,9 +27,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
-import java.text.MessageFormat;
 import java.util.List;
-import java.util.Locale;
 import java.util.Properties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -50,9 +48,6 @@ class DemoDataInitializer implements ApplicationRunner {
   private static final String SEEDED_KEY_PREFIX = "appjars.i18nmanager.demo.home.";
 
   private static final String BUNDLE_RESOURCE = "/messages_en.properties";
-
-  /** The seeded texts take no arguments; MessageFormat is applied only to resolve the escaping. */
-  private static final Object[] NO_ARGUMENTS = new Object[0];
 
   private final LanguageService languageService;
   private final I18nKeyService keyService;
@@ -100,19 +95,11 @@ class DemoDataInitializer implements ApplicationRunner {
       }
     }
 
+    // Stored as written: the landing page reads them without parameters, so both the bundle and
+    // the database serve them verbatim.
     Properties texts = new Properties();
     bundle.stringPropertyNames().stream().filter(key -> key.startsWith(SEEDED_KEY_PREFIX))
-        .forEach(key -> texts.setProperty(key, render(bundle.getProperty(key))));
+        .forEach(key -> texts.setProperty(key, bundle.getProperty(key)));
     return texts;
-  }
-
-  /**
-   * Renders a bundle value into the literal text to store. Bundle values are MessageFormat
-   * patterns — a literal apostrophe is written doubled — while translations read back from the
-   * database are served verbatim, so the pattern has to be resolved before it is seeded or the
-   * escaping itself would show up on screen.
-   */
-  private static String render(String pattern) {
-    return new MessageFormat(pattern, Locale.ENGLISH).format(NO_ARGUMENTS);
   }
 }
