@@ -243,8 +243,9 @@ public final class DemoTours {
   /**
    * Options handed straight to Driver. The step counter is drawn by Driver itself, so it would stay
    * English unless its template is passed in translated. The translated value carries {@code {0}}
-   * and {@code {1}} rather than Driver's own {@code {{current}}} tokens, because the appjar formats
-   * every translation through {@code MessageFormat}, which rejects those braces.
+   * and {@code {1}} rather than Driver's own {@code {{current}}} tokens, because the appjar's
+   * translation editor checks every value as a {@code MessageFormat} pattern, which rejects those
+   * braces.
    */
   private static Map<Object, Object> driverOptions(SerializableFunction<String, String> t) {
     String progress = t.apply(KEY_PREFIX + "progress").replace("{0}", "{{current}}")
