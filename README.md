@@ -83,6 +83,12 @@ The editor for one language: each row is a translation key with its value. Doubl
 edit it inline. Filter by key or by translation text, or narrow the list to **Untranslated only**.
 The **More** menu holds **New item**, **Scan missing keys**, and **Delete selected**.
 
+While a value is being edited, inline or through **New item**, a note under the field explains how it
+will be shown. It reports braces that do not form a placeholder and values that are too long, warns
+when an apostrophe would disappear or keep a placeholder such as `{0}` from being replaced, and
+previews the result with the placeholders marked. **Learn more** opens a summary of the rules, with
+examples. To see it, edit a row and type something like `Don't forget {0}`.
+
 ### Guided tours
 
 The **Guided tour** button in the top-right corner of the navigation bar is available from every
